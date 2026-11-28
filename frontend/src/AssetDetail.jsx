@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Segmented, Field } from './AddAssetForm';
 
-const API = 'http://localhost:5000/api';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const KINDS = [
   { value: 'inspection', label: 'Inspection' },

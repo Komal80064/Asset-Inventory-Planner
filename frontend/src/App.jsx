@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import AddAssetForm from "./AddAssetForm";
 import AssetDetail from "./AssetDetail";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const levelOf = (p) => (p >= 60 ? "urgent" : p >= 40 ? "schedule" : "monitor");
 
