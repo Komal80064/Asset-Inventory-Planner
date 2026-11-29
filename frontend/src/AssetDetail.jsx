@@ -251,27 +251,25 @@ export default function AssetDetail({ asset, onClose, onChanged }) {
         <form onSubmit={submit} className="px-8 py-6">
           <h3 className="mb-4 text-sm font-semibold">Log maintenance</h3>
           <div className="space-y-5">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field title="Date">
-                <input
-                  type="date"
-                  value={form.date}
-                  onChange={(e) => setField("date", e.target.value)}
-                  required
-                  className={input}
-                />
-              </Field>
-              <Field title="Type of work">
-                <Segmented
-                  name="kind"
-                  value={form.kind}
-                  options={KINDS}
-                  onPick={setField}
-                  label="Type of work"
-                  grid="grid-cols-2 sm:grid-cols-4"
-                />
-              </Field>
-            </div>
+            <Field title="Date">
+              <input
+                type="date"
+                value={form.date}
+                onChange={(e) => setField("date", e.target.value)}
+                required
+                className={`${input} sm:max-w-xs`}
+              />
+            </Field>
+            <Field title="Type of work">
+              <Segmented
+                name="kind"
+                value={form.kind}
+                options={KINDS}
+                onPick={setField}
+                label="Type of work"
+                grid="grid-cols-2 sm:grid-cols-4"
+              />
+            </Field>
 
             <Field title="Condition after this work" hint="1 good, 5 poor">
               <Segmented
